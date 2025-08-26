@@ -1,0 +1,31 @@
+---
+import { baseUrl } from '@/utils/functions';
+import Title from './Title.astro';
+const logo = baseUrl('/assets/zustand.png');
+---
+
+<section class='am-section'>
+  <Title title='20 Projects with Zustand' />
+  <img src={logo} alt='Logo' class='am-zustand-logo' />
+</section>
+
+<style>
+  .am-section {
+    height: 100vh;
+    display: flex;
+    flex-wrap: wrap;
+    place-content: center;
+    transform-style: preserve-3d;
+    perspective: 10000px;
+    position: relative;
+  }
+
+  .am-zustand-logo {
+    position: absolute;
+    bottom: -0.5vmax;
+    left: 50%;
+    transform: translateX(-50%);
+    object-fit: contain;
+    width: 25vmax;
+  }
+</style>

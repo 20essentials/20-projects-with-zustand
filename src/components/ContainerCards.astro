@@ -1,0 +1,253 @@
+---
+import { baseUrl } from '@/utils/functions';
+
+const arrayCards = [
+  {
+    title: 'Fifteen Puzzle',
+    repo: 'https://github.com/20essentials/project-000-956',
+    localImage: '/assets/n956.avif',
+    id: '001'
+  },
+  {
+    title: 'Memory Game',
+    repo: 'https://github.com/20essentials/project-000-952',
+    localImage: '/assets/n952.avif',
+    id: '002'
+  },
+  {
+    title: 'JavaScript Quiz',
+    repo: 'https://github.com/20essentials/project-000-947',
+    localImage: '/assets/n947.avif',
+    id: '003'
+  },
+  {
+    title: 'Slider Plitch',
+    repo: 'https://github.com/20essentials/project-000-953',
+    localImage: '/assets/n953.avif',
+    id: '004'
+  },
+  {
+    title: 'MultiCounter',
+    repo: 'https://github.com/20essentials/project-000-960',
+    localImage: '/assets/n960.avif',
+    id: '005'
+  },
+  {
+    title: 'Tic Tac Toe',
+    repo: 'https://github.com/20essentials/project-000-961',
+    localImage: '/assets/n961.avif',
+    id: '006'
+  },
+  {
+    title: 'Pixel Art Editor',
+    repo: 'https://github.com/20essentials/project-000-969',
+    localImage: '/assets/n969.avif',
+    id: '007'
+  },
+  {
+    title: 'Js Benchmark',
+    repo: 'https://github.com/20essentials/project-000-974',
+    localImage: '/assets/n974.avif',
+    id: '008'
+  },
+  {
+    title: 'Drum Kit',
+    repo: 'https://github.com/20essentials/project-000-975',
+    localImage: '/assets/n975.avif',
+    id: '009'
+  },
+  {
+    title: 'Mouse Move Shadow',
+    repo: 'https://github.com/20essentials/project-000-976',
+    localImage: '/assets/n976.avif',
+    id: '010'
+  },
+  {
+    title: 'Custom Webcam',
+    repo: 'https://github.com/20essentials/project-000-977',
+    localImage: '/assets/n977.avif',
+    id: '011'
+  },
+  {
+    title: 'Scroll and Drag',
+    repo: 'https://github.com/20essentials/project-000-982',
+    localImage: '/assets/n982.avif',
+    id: '012'
+  },
+  {
+    title: 'SorteoRayo',
+    repo: 'https://github.com/20essentials/project-000-993',
+    localImage: '/assets/n993.avif',
+    id: '013'
+  },
+  {
+    title: 'Tunnel',
+    repo: 'https://github.com/20essentials/project-000-997',
+    localImage: '/assets/n997.avif',
+    id: '014'
+  },
+  {
+    title: 'Tik Tok Clon',
+    repo: 'https://github.com/20essentials/project-1000',
+    localImage: '/assets/project-1000.avif',
+    id: '015'
+  },
+  {
+    title: 'TypeDrummer',
+    repo: 'https://github.com/20essentials/project-1141',
+    localImage: '/assets/project-1141.avif',
+    id: '016'
+  },
+  {
+    title: 'Bollis',
+    repo: 'https://github.com/20essentials/project-1143',
+    localImage: '/assets/project-1143.avif',
+    id: '017'
+  },
+  {
+    title: 'Burbles P5',
+    repo: 'https://github.com/20essentials/project-1145',
+    localImage: '/assets/project-1145.avif',
+    id: '018'
+  },
+  {
+    title: 'Trazos',
+    repo: 'https://github.com/20essentials/project-1147',
+    localImage: '/assets/project-1147.avif',
+    id: '019'
+  },
+  {
+    title: 'Squiggly',
+    repo: 'https://github.com/20essentials/project-1149',
+    localImage: '/assets/project-1149.avif',
+    id: '020'
+  }
+];
+---
+
+<section class='am-container-cards'>
+  {
+    arrayCards.map(({ id, localImage, repo, title }) => (
+      <a
+        class='container'
+        title={title}
+        href={repo}
+        style={{ '--bg': `url(${baseUrl(localImage)})` }}
+      >
+        <div class='back side' />
+        <div class='left side' />
+        <div class='right side' />
+        <div class='top side' />
+        <div class='bottom side' />
+        <div class='front side' />
+      </a>
+    ))
+  }
+</section>
+
+<style>
+  .am-container-cards {
+    min-height: 100vh;
+    perspective: 50.53vmax;
+    perspective-origin: center center;
+    font-size: 0.6vmax;
+    place-content: center;
+    place-items: center;
+    display: grid;
+    padding: 6.2vmax;
+    gap: 5.2vmax;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(17vmax, 1fr));
+
+    @media (width <= 1111px) and (orientation: portrait) {
+      font-size: 0.4vmax;
+    }
+  }
+
+  .side,
+  .container {
+    width: 10em;
+    height: 10em;
+  }
+
+  .container {
+    transform-style: preserve-3d;
+    animation: rotate 10s infinite linear;
+  }
+
+  .side {
+    position: absolute;
+    width: 10em;
+    height: 10em;
+    border: 0.15em solid white;
+    border-radius: 3em;
+    transform-style: preserve-3d;
+    background-size: cover;
+  }
+
+  .side:before,
+  .side:after {
+    content: '';
+    display: block;
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    top: 0;
+    margin: auto;
+    transform: translateZ(2em) rotateZ(45deg);
+  }
+  .side:before {
+    width: 5em;
+    height: 5em;
+    box-shadow: 0 0 0.65vmax 0.33vmax rgba(255, 255, 255, 0.5) inset;
+    border-radius: 1.3vmax;
+    border: 0.13vmax dotted rgba(255, 255, 255, 0.5);
+    box-sizing: border-box;
+    transform: translateZ(3em) rotateZ(45deg);
+  }
+  .side:after {
+    width: 10em;
+    height: 10em;
+    box-shadow: 0 0 1.3vmax 0.65vmax rgba(255, 255, 255, 0.5) inset;
+    border: 0.26vmax dotted rgba(255, 255, 255, 0.5);
+    box-sizing: border-box;
+    transform: translateZ(2em) rotateZ(45deg);
+  }
+
+  .back {
+    transform: translateZ(-5em) rotateY(180deg);
+    background-image: var(--bg);
+  }
+
+  .left {
+    transform: translateX(-5em) rotateY(-90deg);
+    background-image: var(--bg);
+  }
+
+  .right {
+    transform: translateX(5em) rotateY(90deg);
+    background-image: var(--bg);
+  }
+
+  .top {
+    transform: translateY(-5em) rotateX(90deg);
+    background-image: var(--bg);
+  }
+
+  .bottom {
+    transform: translateY(5em) rotateX(-90deg);
+    background-image: var(--bg);
+  }
+
+  .front {
+    transform: translateZ(5em);
+    background-image: var(--bg);
+  }
+
+  @keyframes rotate {
+    100% {
+      transform: rotateX(360deg) rotateY(-360deg) rotateZ(360deg);
+    }
+  }
+</style>

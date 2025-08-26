@@ -1,0 +1,88 @@
+---
+interface Props {
+  title: string;
+}
+const { title = '20 Projects With Zustand' } = Astro.props as Props;
+const NUM_OF_LAYERS = 16;
+---
+
+<div class='scene'>
+  {
+    title
+      .toUpperCase()
+      .split('')
+      .map((char, layerIndex) => {
+        return (
+          <div class='layeredText' style={`--ly: ${layerIndex};`}>
+            <span>{char}</span>
+            <div class='layers' aria-hidden='true'>
+              {Array.from({ length: NUM_OF_LAYERS }, (_, i) => (
+                <div class='layer' style={`--i: ${i + 1};`}>
+                  {char}
+                </div>
+              ))}
+            </div>
+          </div>
+        );
+      })
+  }
+</div>
+
+<style>
+  .scene {
+    perspective: 250.04vmax;
+    display: flex;
+
+    * {
+      transform-style: preserve-3d;
+    }
+  }
+
+  .layeredText {
+    --layers-count: 16;
+    --layer-offset: 0.2vmax;
+    position: relative;
+    flex: 1.2ch 1 0;
+    font-weight: 900;
+    transform: rotateX(30deg);
+    font-size: 4vmax;
+    --animation-delay: calc(var(--ly) * -0.5s);
+
+    @media (width <= 1111px) and (orientation: portrait) {
+      font-size: 2vmax;
+    }
+
+    span {
+      color: transparent;
+      text-shadow: 0 0 0.1vmax #0003;
+    }
+
+    .layers,
+    .layer {
+      position: absolute;
+      inset: 0;
+    }
+
+    .layer {
+      --n: calc(var(--i) / var(--layers-count));
+      color: hsl(200 30% calc(var(--n) * 100%));
+      animation: wave 16s var(--animation-delay, 0s) infinite ease-in-out;
+    }
+  }
+
+  @keyframes wave {
+    0%,
+    100% {
+      transform: translateZ(calc(var(--i) * var(--layer-offset) * 0.2));
+    }
+    25% {
+      transform: translateZ(calc(var(--i) * var(--layer-offset) * 1.6));
+    }
+    50% {
+      transform: translateZ(calc(var(--i) * var(--layer-offset) * 0.8));
+    }
+    75% {
+      transform: translateZ(calc(var(--i) * var(--layer-offset) * 1.2));
+    }
+  }
+</style>

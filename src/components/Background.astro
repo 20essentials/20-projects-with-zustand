@@ -1,0 +1,22 @@
+<div class='section'></div>
+
+<style>
+  .section {
+    position: fixed;
+    width: 100%;
+    z-index: -1;
+    height: 100vh;
+    background: linear-gradient(90deg, #5ee7df, #b490ca);
+    animation: change linear both;
+    animation-timeline: scroll();
+  }
+
+  @keyframes change {
+    0% {
+      filter: hue-rotate(0deg) saturate(100%);
+    }
+    100% {
+      filter: hue-rotate(360deg) saturate(150%);
+    }
+  }
+</style>
